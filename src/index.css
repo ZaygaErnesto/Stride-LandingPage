@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  /* Light theme base tokens for public layout */
+  --color-accent-blue: #1a73e8; /* Dicoding Blue */
+  --color-accent-orange: #f97316; /* Orange warning/stuck accent */
+  
+  /* Admin CMS Theme Variables (kept dark to prevent white-on-white text issues) */
+  --color-bg-base: #0A0E17;
+  --color-bg-surface: #121824;
+  --color-border-hairline: rgba(255, 255, 255, 0.08);
+  --color-accent-cobalt: #3B82F6;
+  --color-accent-amber: #F97316;
+
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  body {
+    background-color: #ffffff; /* Public landing page is white */
+    color: #475569; /* slate-600 base body text */
+    font-family: var(--font-body);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Smooth scroll behavior */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Clean Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f1f5f9;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+}
+
+/* Custom shadow utilities matching minimalist look */
+.card-shadow {
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 2px 8px -1px rgba(15, 23, 42, 0.02);
+}
+
+.card-shadow-hover {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-shadow-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px -4px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.03);
+}
+
+.dicoding-grid {
+  background-size: 35px 35px;
+  background-image: 
+    linear-gradient(to right, rgba(15, 23, 42, 0.015) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.015) 1px, transparent 1px);
+}
